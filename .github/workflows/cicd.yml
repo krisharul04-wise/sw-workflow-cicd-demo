@@ -19,7 +19,7 @@ jobs:
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
         with:
-          version: 9 # Or match your local pnpm version (check via `pnpm -v`)
+          version: 12.5.1 # Or match your local pnpm version (check via `pnpm -v`)
 
       # 3. Set up Node.js with built-in pnpm caching
       - name: Setup Node.js
