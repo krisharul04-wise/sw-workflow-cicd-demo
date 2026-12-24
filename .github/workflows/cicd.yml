@@ -1,13 +1,19 @@
-name: Build and Test
+name: Build, Test & Security Pipeline
 
 on:
   push:
     branches: [ "main" ]
   pull_request:
     branches: [ "main" ]
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
 
 jobs:
+  # 1. FIRST: Build and Test
   build:
+    name: Build and Test
     runs-on: ubuntu-latest
 
     steps:
@@ -31,14 +37,17 @@ jobs:
       # 4. Install dependencies, build, and test using pnpm
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
-        
+
       - name: Build project
         run: pnpm run build
-        
+
       - name: Run tests
-        run: pnpm test
-  semgrep:
-    name: Semgrep SAST
+        run: pnpm test -- --watch=false --browsers=ChromeHeadless
+
+  # 2. SECOND: SAST Security Scan (waits for `build` to pass)
+  sast-scan:
+    name: SAST Security Scan
+    needs: build
     runs-on: ubuntu-latest
     container:
       image: semgrep/semgrep
@@ -57,6 +66,8 @@ jobs:
           --error
           --metrics=off
           src/
+
+  # 3. THIRD: SonarQube Quality & Security Check (waits for `sast-scan` to pass)
   sonarqube-check:
     name: SonarQube Quality & Security Check
     needs: sast-scan
@@ -71,12 +82,9 @@ jobs:
         uses: SonarSource/sonarqube-scan-action@v5
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-          # SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }} # Uncomment for self-hosted SonarQube
 
       - name: SonarQube Quality Gate Check
         uses: SonarSource/sonarqube-quality-gate-action@v1
         timeout-minutes: 5
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-          # SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }} # Uncomment for self-hosted SonarQube
-          
