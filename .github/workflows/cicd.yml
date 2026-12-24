@@ -1,0 +1,39 @@
+name: Build and Test
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Download repository code onto the runner
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # 2. Install pnpm (Must come BEFORE setup-node if using pnpm cache)
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9 # Or match your local pnpm version (check via `pnpm -v`)
+
+      # 3. Set up Node.js with built-in pnpm caching
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24.21.0'
+          cache: 'pnpm'
+
+      # 4. Install dependencies, build, and test using pnpm
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+        
+      - name: Build project
+        run: pnpm run build
+        
+      - name: Run tests
+        run: pnpm test
