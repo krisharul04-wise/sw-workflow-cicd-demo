@@ -99,7 +99,7 @@ jobs:
     name: Publish to OCI Artifact Registry
     needs: [build, sast-scan, sonarqube-check]
     if: github.event_name == 'push'
-    uses: krisharul04-wise/shared-workflows/.github/workflows/oci-publish.yml@v1
+    uses: krisharul04-wise/shared-pipeline-workflows/.github/workflows/oci-publish.yml@v1
     with:
       service_name: sw-workflow-cicd-demo
       artifact_name: build-output
