@@ -64,6 +64,5 @@ export class UserListComponent {
     this.userService.addUser(this.name(), this.email(), this.role());
     this.name.set('');
     this.email.set('');
-    console.log('tets')
   }
 }
