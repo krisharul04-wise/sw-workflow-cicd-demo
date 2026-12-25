@@ -107,11 +107,11 @@ jobs:
       target_env: >-
         ${{ github.ref_name == 'main' && 'production' || github.ref_name == 'staging' && 'staging' || 'dev' }}
     secrets:
-      OCI_USER_OCID: ${{ secrets.OCI_USER_OCID }}
-      OCI_TENANCY_OCID: ${{ secrets.OCI_TENANCY_OCID }}
-      OCI_REGION: ${{ secrets.OCI_REGION }}
-      OCI_FINGERPRINT: ${{ secrets.OCI_FINGERPRINT }}
-      OCI_KEY_CONTENT: ${{ secrets.OCI_KEY_CONTENT }}
+      OCI_USER_OCID: ${{ secrets.OCI_CLI_USER }}
+      OCI_TENANCY_OCID: ${{ secrets.OCI_CLI_TENANCY }}
+      OCI_REGION: ${{ secrets.OCI_CLI_REGION }}
+      OCI_FINGERPRINT: ${{ secrets.OCI_CLI_FINGERPRINT }}
+      OCI_KEY_CONTENT: ${{ secrets.OCI_CLI_KEY_CONTENT }}
       OCI_REPO_OCID: >-
         ${{ github.ref_name == 'main' && secrets.OCI_PROD_REPO_OCID || github.ref_name == 'staging' && secrets.OCI_STAGING_REPO_OCID || secrets.OCI_DEV_REPO_OCID }}
 
